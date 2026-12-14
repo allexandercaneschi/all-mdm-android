@@ -91,6 +91,7 @@ public class ServerConfig {
 
     // ALL MDM: connect to this Wi-Fi network with the device MAC address (Android 13+)
     private Boolean wifiDeviceMac;
+    private List<WifiNetwork> wifiNetworks;
     private String wifiSsid;
     private String wifiPassword;
     private String wifiSecurityType;
@@ -673,6 +674,14 @@ public class ServerConfig {
         this.wifiDeviceMac = wifiDeviceMac;
     }
 
+    public List<WifiNetwork> getWifiNetworks() {
+        return wifiNetworks;
+    }
+
+    public void setWifiNetworks(List<WifiNetwork> wifiNetworks) {
+        this.wifiNetworks = wifiNetworks;
+    }
+
     public String getWifiSsid() {
         return wifiSsid;
     }
@@ -751,5 +760,46 @@ public class ServerConfig {
 
     public void setActions(List<Action> actions) {
         this.actions = actions;
+    }
+
+    /** ALL MDM: a Wi-Fi network registered in the configuration. */
+    @JsonIgnoreProperties( ignoreUnknown = true )
+    public static class WifiNetwork {
+        private String ssid;
+        private String password;
+        private String securityType;
+        private boolean deviceMac;
+
+        public String getSsid() {
+            return ssid;
+        }
+
+        public void setSsid(String ssid) {
+            this.ssid = ssid;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
+
+        public String getSecurityType() {
+            return securityType;
+        }
+
+        public void setSecurityType(String securityType) {
+            this.securityType = securityType;
+        }
+
+        public boolean isDeviceMac() {
+            return deviceMac;
+        }
+
+        public void setDeviceMac(boolean deviceMac) {
+            this.deviceMac = deviceMac;
+        }
     }
 }

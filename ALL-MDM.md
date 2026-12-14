@@ -2,9 +2,11 @@
 
 Fork do [Headwind MDM](https://github.com/h-mdm/hmdm-android) (Apache 2.0) com a marca da ALL Tecnologias.
 A marca e a assinatura ficam no flavor `alltec`. A única mudança no código Java é a opção
-**Usar MAC real do aparelho** (`helper/WifiDeviceMacHelper.java`, chamada no fim do `ConfigUpdater`, e
-os campos `wifi*` em `json/ServerConfig.java`): no Android 13 ou mais, o agente recria a rede Wi-Fi
-da configuração com o MAC de fábrica. Desmarcar a opção não desfaz a rede já criada.
+**Redes Wi-Fi** (`helper/WifiNetworksHelper.java`, chamada no fim do `ConfigUpdater`; `wifiNetworks` em
+`json/ServerConfig.java`): como dono do aparelho, o agente cadastra as redes WPA e abertas da
+configuração. Com "MAC real" (Android 13 ou mais) recria a rede salva de mesmo nome usando o MAC de
+fábrica. Também envia ao painel o nome e o tipo das redes salvas (`savedWifiNetworks` em
+`json/DeviceInfo.java`); o Android não informa as senhas.
 
 ## O que muda no flavor `alltec`
 

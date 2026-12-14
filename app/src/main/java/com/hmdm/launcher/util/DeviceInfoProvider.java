@@ -38,6 +38,7 @@ import android.telephony.TelephonyManager;
 import android.util.Log;
 
 import com.hmdm.launcher.BuildConfig;
+import com.hmdm.launcher.helper.WifiNetworksHelper;
 import com.hmdm.launcher.Const;
 import com.hmdm.launcher.db.DatabaseHelper;
 import com.hmdm.launcher.db.RemoteFileTable;
@@ -62,6 +63,7 @@ public class DeviceInfoProvider {
         List<RemoteFile> files = deviceInfo.getFiles();
 
         deviceInfo.setModel(Build.MODEL);
+        deviceInfo.setSavedWifiNetworks(WifiNetworksHelper.savedNetworkNames(context));
 
         if (queryPermissions) {
             permissions.add(Utils.checkAdminMode(context) ? 1 : 0);

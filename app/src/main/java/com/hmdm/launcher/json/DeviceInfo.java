@@ -33,6 +33,7 @@ public class DeviceInfo {
     private List<Integer> permissions = new LinkedList();
     private List<Application> applications = new LinkedList();
     private List<RemoteFile> files = new LinkedList();
+    private List<SavedWifiNetwork> savedWifiNetworks;
     private String deviceId;
     private String phone;
     private String imei;
@@ -323,5 +324,43 @@ public class DeviceInfo {
 
     public void setCustom3(String custom3) {
         this.custom3 = custom3;
+    }
+
+    public List<SavedWifiNetwork> getSavedWifiNetworks() {
+        return savedWifiNetworks;
+    }
+
+    public void setSavedWifiNetworks(List<SavedWifiNetwork> savedWifiNetworks) {
+        this.savedWifiNetworks = savedWifiNetworks;
+    }
+
+    /** ALL MDM: a Wi-Fi network saved on the device. Android never discloses its password. */
+    public static class SavedWifiNetwork {
+        private String ssid;
+        private String securityType;
+
+        public SavedWifiNetwork() {
+        }
+
+        public SavedWifiNetwork(String ssid, String securityType) {
+            this.ssid = ssid;
+            this.securityType = securityType;
+        }
+
+        public String getSsid() {
+            return ssid;
+        }
+
+        public void setSsid(String ssid) {
+            this.ssid = ssid;
+        }
+
+        public String getSecurityType() {
+            return securityType;
+        }
+
+        public void setSecurityType(String securityType) {
+            this.securityType = securityType;
+        }
     }
 }
