@@ -965,6 +965,8 @@ public class ConfigUpdater {
         Utils.lockPackages(context, lockedPackages, true);
         String unlockedPackages = settingsHelper.getAppPreference(context.getPackageName(), "unlocked_packages");
         Utils.lockPackages(context, unlockedPackages, false);
+        // ALL MDM: last step, so a network change doesn't interrupt downloads
+        WifiDeviceMacHelper.apply(context, settingsHelper.getConfig());
         notifyThreads();
     }
 

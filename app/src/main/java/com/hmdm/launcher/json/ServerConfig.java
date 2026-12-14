@@ -89,6 +89,12 @@ public class ServerConfig {
     private Boolean kioskScreenOn;
     private String restrictions;
 
+    // ALL MDM: connect to this Wi-Fi network with the device MAC address (Android 13+)
+    private Boolean wifiDeviceMac;
+    private String wifiSsid;
+    private String wifiPassword;
+    private String wifiSecurityType;
+
     private String description;
     private String custom1;
     private String custom2;
@@ -657,6 +663,38 @@ public class ServerConfig {
 
     public void setVendor(String vendor) {
         this.vendor = vendor;
+    }
+
+    public Boolean getWifiDeviceMac() {
+        return wifiDeviceMac;
+    }
+
+    public void setWifiDeviceMac(Boolean wifiDeviceMac) {
+        this.wifiDeviceMac = wifiDeviceMac;
+    }
+
+    public String getWifiSsid() {
+        return wifiSsid;
+    }
+
+    public void setWifiSsid(String wifiSsid) {
+        this.wifiSsid = wifiSsid;
+    }
+
+    public String getWifiPassword() {
+        return wifiPassword;
+    }
+
+    public void setWifiPassword(String wifiPassword) {
+        this.wifiPassword = wifiPassword;
+    }
+
+    public String getWifiSecurityType() {
+        return wifiSecurityType;
+    }
+
+    public void setWifiSecurityType(String wifiSecurityType) {
+        this.wifiSecurityType = wifiSecurityType;
     }
 
     public String getRestrictions() {
